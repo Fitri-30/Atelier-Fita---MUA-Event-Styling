@@ -127,9 +127,9 @@ body {
 
 .card-img-service {
   width: 100%;
-  height: 270px;
+  height: 360px;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 22%;
   border-bottom: 1px solid #eee3dc;
 }
 
@@ -172,9 +172,9 @@ body {
 
 .preview-service-img {
   width: 100%;
-  height: 220px;
+  height: 320px;
   object-fit: cover;
-  object-position: top center;
+  object-position: center 22%;
   border-radius: 12px;
   margin-bottom: 12px;
 }
