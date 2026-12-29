@@ -1,5 +1,6 @@
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz3dq0F-46XtlG4NBU9trxGEKGVcwPBxkwdLbV0T8BSn8uEq1lTkjmPySl-W5W8rcDDPQ/exec";
-const ADMIN_WA = "6281234567890";
+const ADMIN_WA_1 = "6285975251761"; // Fitri (Admin 1)
+const ADMIN_WA_2 = "6283861050425"; // Mitha (Admin 2)
 
 const HARGA_PAKET = {
   "Graduation Glam MUA & Mini Photo Corner": 450000,
@@ -39,6 +40,65 @@ function formatRupiah(angka) {
 function parseRupiah(teks) {
   if (!teks) return 0;
   return parseInt(String(teks).replace(/[^0-9]/g, ""), 10) || 0;
+}
+
+// Inisialisasi Floating Pop-up WhatsApp (Admin 1 Fitri & Admin 2 Mitha)
+function initWhatsAppPopup() {
+  if (document.getElementById("wa-floating-widget")) return;
+
+  const pesanTanyaFitri = encodeURIComponent("Halo Kak Fitri (Admin 1 Atelier Fita) ✨ Saya ingin konsultasi / tanya-tanya mengenai paket MUA & Event Styling.");
+  const pesanTanyaMitha = encodeURIComponent("Halo Kak Mitha (Admin 2 Atelier Fita) ✨ Saya ingin konsultasi / tanya-tanya mengenai paket MUA & Event Styling.");
+
+  const wrapper = document.createElement("div");
+  wrapper.id = "wa-floating-widget";
+  wrapper.className = "wa-floating-wrapper";
+  wrapper.innerHTML = `
+    <div id="wa-popup-box" class="wa-popup-card d-none">
+      <div class="wa-popup-header d-flex justify-content-between align-items-start">
+        <div>
+          <div class="fw-bold font-serif-title fs-6">Konsultasi Atelier Fita ✨</div>
+          <div class="small opacity-75" style="font-size: 0.78rem;">Pilih admin untuk tanya paket, jadwal & moodboard:</div>
+        </div>
+        <button type="button" id="wa-close-btn" class="btn-close btn-close-white btn-sm" aria-label="Tutup"></button>
+      </div>
+      <div class="p-3 d-flex flex-column gap-2">
+        <a href="https://wa.me/${ADMIN_WA_1}?text=${pesanTanyaFitri}" target="_blank" class="wa-admin-item">
+          <div class="wa-avatar-circle">F</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold small">Fitri <span class="badge rounded-pill" style="background-color: #8f5c64; font-size: 0.68rem;">Admin 1</span></div>
+            <div class="text-muted" style="font-size: 0.78rem;">0859-7525-1761 • Online</div>
+          </div>
+          <span class="text-success fw-bold">&rarr;</span>
+        </a>
+        <a href="https://wa.me/${ADMIN_WA_2}?text=${pesanTanyaMitha}" target="_blank" class="wa-admin-item">
+          <div class="wa-avatar-circle" style="background-color: #1ebe5d;">M</div>
+          <div class="flex-grow-1">
+            <div class="fw-bold small">Mitha <span class="badge rounded-pill" style="background-color: #3a2628; font-size: 0.68rem;">Admin 2</span></div>
+            <div class="text-muted" style="font-size: 0.78rem;">0838-6105-0425 • Online</div>
+          </div>
+          <span class="text-success fw-bold">&rarr;</span>
+        </a>
+      </div>
+    </div>
+    <button type="button" id="wa-toggle-btn" class="wa-float-btn">
+      <span>💬</span>
+      <span>Tanya Admin WA</span>
+    </button>
+  `;
+
+  document.body.appendChild(wrapper);
+
+  const toggleBtn = document.getElementById("wa-toggle-btn");
+  const closeBtn = document.getElementById("wa-close-btn");
+  const popupBox = document.getElementById("wa-popup-box");
+
+  toggleBtn.addEventListener("click", () => {
+    popupBox.classList.toggle("d-none");
+  });
+
+  closeBtn.addEventListener("click", () => {
+    popupBox.classList.add("d-none");
+  });
 }
 
 function updateLivePreview() {
@@ -175,8 +235,24 @@ function filterGaleri(kategori, btnEl) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  // Tangkap parameter ?tema=... dari halaman galeri.html
+  // Tampilkan pop-up WhatsApp Admin 1 (Fitri) & Admin 2 (Mitha) di semua halaman
+  initWhatsAppPopup();
+
   const params = new URLSearchParams(window.location.search);
+
+  // Tangkap parameter ?paket=... dari kartu Beranda (index.html)
+  const paketDariBeranda = params.get("paket");
+  const paketSelect = document.getElementById("jenis_buket");
+  if (paketDariBeranda && paketSelect) {
+    for (let i = 0; i < paketSelect.options.length; i++) {
+      if (paketSelect.options[i].value === paketDariBeranda) {
+        paketSelect.selectedIndex = i;
+        break;
+      }
+    }
+  }
+
+  // Tangkap parameter ?tema=... dari halaman galeri.html
   const temaDariGaleri = params.get("tema");
   const wrappingSelect = document.getElementById("wrapping");
   if (temaDariGaleri && wrappingSelect) {
@@ -245,7 +321,8 @@ document.addEventListener("DOMContentLoaded", () => {
           `• *Rencana DP Kunci Jadwal (30%):* ${nominalDP}\n\n` +
           `Mohon konfirmasi nomor rekening studio untuk pembayaran DP ya. Terima kasih!`,
       );
-      const waLink = `https://wa.me/${ADMIN_WA}?text=${pesanWA}`;
+      const waLinkAdmin1 = `https://wa.me/${ADMIN_WA_1}?text=${pesanWA}`;
+      const waLinkAdmin2 = `https://wa.me/${ADMIN_WA_2}?text=${pesanWA}`;
 
       btnSubmit.disabled = true;
       btnSubmit.innerHTML = `<span class="spinner-border spinner-border-sm me-2"></span>Mengunci Jadwal Tim Studio...`;
@@ -265,7 +342,8 @@ document.addEventListener("DOMContentLoaded", () => {
           <strong>✨ Reservasi Jadwal Berhasil Dicatat!</strong><br>
           Terima kasih <b>${payload.nama}</b>, booking paket <b>${payload.jenis_buket}</b> senilai <b>${payload.total_harga}</b> (DP 30%: <b>${nominalDP}</b>) telah masuk ke Google Spreadsheet.
           <div class="d-flex flex-wrap gap-2 mt-3">
-            <a href="${waLink}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3">💬 Konfirmasi & Bayar DP via WhatsApp</a>
+            <a href="${waLinkAdmin1}" target="_blank" class="btn btn-sm btn-success rounded-pill px-3">💬 Konfirmasi ke Admin 1 (Fitri)</a>
+            <a href="${waLinkAdmin2}" target="_blank" class="btn btn-sm btn-outline-success rounded-pill px-3">💬 Konfirmasi ke Admin 2 (Mitha)</a>
             <a href="antrean.html" class="btn btn-sm btn-atelier">Lihat Jadwal Studio &rarr;</a>
           </div>
         `;
