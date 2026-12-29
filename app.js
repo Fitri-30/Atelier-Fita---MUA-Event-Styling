@@ -46,8 +46,12 @@ function parseRupiah(teks) {
 function initWhatsAppPopup() {
   if (document.getElementById("wa-floating-widget")) return;
 
-  const pesanTanyaFitri = encodeURIComponent("Halo Kak Fitri (Admin 1 Atelier Fita) ✨ Saya ingin konsultasi / tanya-tanya mengenai paket MUA & Event Styling.");
-  const pesanTanyaMitha = encodeURIComponent("Halo Kak Mitha (Admin 2 Atelier Fita) ✨ Saya ingin konsultasi / tanya-tanya mengenai paket MUA & Event Styling.");
+  const pesanTanyaFitri = encodeURIComponent(
+    "Halo Kak Fitri, saya tertarik dengan layanan Atelier Fita. Saya ingin bertanya lebih lanjut mengenai paket Makeup Artist (MUA) dan Event Styling yang tersedia. Boleh minta informasi lengkapnya, Kak? Terima kasih 😊",
+  );
+  const pesanTanyaMitha = encodeURIComponent(
+    "Halo Kak Mitha, saya tertarik dengan layanan Atelier Fita. Saya ingin bertanya lebih lanjut mengenai paket Makeup Artist (MUA) dan Event Styling yang tersedia. Boleh minta informasi lengkapnya, Kak? Terima kasih 😊",
+  );
 
   const wrapper = document.createElement("div");
   wrapper.id = "wa-floating-widget";
