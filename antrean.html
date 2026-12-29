@@ -23,6 +23,7 @@
         <div class="collapse navbar-collapse" id="navMenu">
           <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri & Tema</a></li>
             <li class="nav-item"><a class="nav-link" href="custom.html">Booking Paket</a></li>
             <li class="nav-item"><a class="nav-link active" href="antrean.html">Jadwal Studio</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">Tentang Kami</a></li>
@@ -38,8 +39,9 @@
           <h2 class="fw-bold font-serif-title mb-1">Jadwal Booking & Ringkasan Kinerja Studio</h2>
           <p class="text-muted mb-0">Data jadwal klien dan indikator pendapatan ditarik secara langsung dari Google Spreadsheet.</p>
         </div>
-        <div class="d-flex gap-2">
-          <button onclick="muatAntrean()" class="btn btn-outline-atelier btn-sm">🔄 Refresh Jadwal</button>
+        <div class="d-flex flex-wrap gap-2">
+          <button onclick="unduhLaporanCSV()" class="btn btn-outline-atelier btn-sm">📥 Unduh CSV</button>
+          <button onclick="muatAntrean()" class="btn btn-outline-atelier btn-sm">🔄 Refresh</button>
           <a href="custom.html" class="btn btn-atelier btn-sm">+ Booking Baru</a>
         </div>
       </div>
@@ -66,8 +68,23 @@
         </div>
       </div>
 
-      <!-- Tabel Jadwal Live -->
+      <!-- Filter & Tabel Jadwal Live -->
       <div class="card-atelier p-4">
+        <div class="row g-2 mb-3">
+          <div class="col-md-6">
+            <input type="text" id="search-klien" class="form-control form-control-sm" placeholder="🔍 Cari nama klien atau tema rias..." />
+          </div>
+          <div class="col-md-6">
+            <select id="filter-paket" class="form-select form-select-sm">
+              <option value="">Semua Paket Layanan</option>
+              <option value="Graduation Glam MUA & Mini Photo Corner">Graduation Glam MUA & Mini Photo Corner</option>
+              <option value="Engagement / Lamaran MUA + Backdrop Décor">Engagement / Lamaran MUA + Backdrop Décor</option>
+              <option value="Bridal Akad / Resepsi Glam + Pelaminan Intimate">Bridal Akad / Resepsi Glam + Pelaminan Intimate</option>
+              <option value="Bridesmaid Glam & Group Styling">Bridesmaid Glam & Group Styling</option>
+            </select>
+          </div>
+        </div>
+
         <div id="loading-antrean" class="text-center py-4">
           <div class="spinner-border mb-2" style="color: #8f5c64" role="status"></div>
           <p class="text-muted mb-0">Memuat jadwal booking dari Google Spreadsheet...</p>

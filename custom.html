@@ -23,6 +23,7 @@
         <div class="collapse navbar-collapse" id="navMenu">
           <ul class="navbar-nav ms-auto align-items-lg-center">
             <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link" href="galeri.html">Galeri & Tema</a></li>
             <li class="nav-item"><a class="nav-link active" href="custom.html">Booking Paket</a></li>
             <li class="nav-item"><a class="nav-link" href="antrean.html">Jadwal Studio</a></li>
             <li class="nav-item"><a class="nav-link" href="about.html">Tentang Kami</a></li>
@@ -95,7 +96,7 @@
                 <div class="col-md-6">
                   <label class="form-label fw-semibold">Tanggal Acara (Min. H+1)</label>
                   <input type="date" id="tanggal_ambil" class="form-control" required />
-                  <div class="form-text">Booking minimal H-1 sebelum hari acara</div>
+                  <div id="status-tanggal" class="form-text">Mengecek ketersediaan jadwal studio...</div>
                 </div>
               </div>
 
@@ -156,6 +157,18 @@
             <div class="d-flex justify-content-between align-items-center">
               <span class="fw-bold fs-5">Total Estimasi</span>
               <span id="sum-total" class="price-highlight">Rp 450.000</span>
+            </div>
+
+            <!-- Skema DP 30% & Pelunasan -->
+            <div class="dp-breakdown-box">
+              <div class="d-flex justify-content-between small mb-1">
+                <span class="fw-semibold" style="color: #8f5c64">💳 DP Kunci Jadwal (30%):</span>
+                <span id="sum-dp" class="fw-bold">Rp 135.000</span>
+              </div>
+              <div class="d-flex justify-content-between small text-muted">
+                <span>Sisa Pelunasan (H-3 Acara):</span>
+                <span id="sum-pelunasan" class="fw-semibold">Rp 315.000</span>
+              </div>
             </div>
           </div>
         </div>
