@@ -22,6 +22,25 @@
       .galeri-img-box.landscape {
         object-position: center center;
       }
+      /* Memastikan tombol filter selalu memiliki garis tepi rapi saat tidak aktif */
+      .filter-btn {
+        border: 1.5px solid #3a2628 !important;
+        border-radius: 50px !important;
+        padding: 8px 20px !important;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+      .filter-btn.btn-atelier {
+        background-color: #3a2628 !important;
+        color: #ffffff !important;
+      }
+      .filter-btn.btn-outline-atelier {
+        background-color: #ffffff !important;
+        color: #3a2628 !important;
+      }
+      .filter-btn.btn-outline-atelier:hover {
+        background-color: #f9eff1 !important;
+      }
     </style>
   </head>
   <body>
@@ -158,25 +177,186 @@
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="app.js"></script>
-    <script>
-      function filterGaleri(kategori, btnEl) {
-        document.querySelectorAll(".filter-btn").forEach((btn) => {
-          btn.classList.remove("btn-atelier");
-          btn.classList.add("btn-outline-atelier");
-        });
-        if (btnEl) {
-          btnEl.classList.remove("btn-outline-atelier");
-          btnEl.classList.add("btn-atelier");
-        }
-
-        document.querySelectorAll(".galeri-item").forEach((card) => {
-          if (kategori === "all" || card.getAttribute("data-kategori") === kategori) {
-            card.style.display = "";
-          } else {
-            card.style.display = "none";
-          }
-        });
+  </body>
+</html>
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Galeri & Tema — Atelier Fita MUA & Event Styling</title>
+    <link rel="icon" type="image/jpeg" href="img/logo.jpg" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Memastikan ukuran seluruh gambar galeri seragam 100% */
+      .galeri-img-box {
+        width: 100%;
+        height: 340px;
+        object-fit: cover;
+        border-bottom: 1px solid #eee3dc;
       }
-    </script>
+      .galeri-img-box.portrait {
+        object-position: center 20%;
+      }
+      .galeri-img-box.landscape {
+        object-position: center center;
+      }
+      /* Memastikan tombol filter selalu memiliki garis tepi rapi saat tidak aktif */
+      .filter-btn {
+        border: 1.5px solid #3a2628 !important;
+        border-radius: 50px !important;
+        padding: 8px 20px !important;
+        font-weight: 600;
+        transition: all 0.2s ease;
+      }
+      .filter-btn.btn-atelier {
+        background-color: #3a2628 !important;
+        color: #ffffff !important;
+      }
+      .filter-btn.btn-outline-atelier {
+        background-color: #ffffff !important;
+        color: #3a2628 !important;
+      }
+      .filter-btn.btn-outline-atelier:hover {
+        background-color: #f9eff1 !important;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+      <div class="container">
+        <a class="navbar-brand fs-4" href="index.html">
+          <img src="img/logo.jpg" alt="Logo Atelier Fita" class="brand-logo-nav" />
+          <span>Atelier Fita</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link active" href="galeri.html">Galeri & Tema</a></li>
+            <li class="nav-item"><a class="nav-link" href="custom.html">Booking Paket</a></li>
+            <li class="nav-item"><a class="nav-link" href="antrean.html">Jadwal Studio</a></li>
+            <li class="nav-item"><a class="nav-link" href="about.html">Tentang Kami</a></li>
+            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+              <a href="custom.html" class="btn btn-atelier btn-sm">Reservasi Sekarang</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container my-5">
+      <div class="text-center mb-4">
+        <span class="badge-soft mb-2 d-inline-block">Curated Lookbook & Event Moodboard</span>
+        <h2 class="fw-bold font-serif-title">Galeri Inspirasi Riasan & Dekorasi</h2>
+        <p class="text-muted mx-auto" style="max-width: 640px">Pilih konsep riasan dan dekorasi favoritmu. Klik tombol <strong>"Pilih Tema Ini"</strong> untuk langsung menerapkannya ke formulir reservasi.</p>
+
+        <!-- Tombol Filter Kategori -->
+        <div class="d-flex justify-content-center flex-wrap gap-2 mt-4">
+          <button type="button" class="btn btn-atelier btn-sm filter-btn" onclick="filterGaleri('all', this)">Semua Inspirasi (6)</button>
+          <button type="button" class="btn btn-outline-atelier btn-sm filter-btn" onclick="filterGaleri('mua', this)">💄 MUA Look (3)</button>
+          <button type="button" class="btn btn-outline-atelier btn-sm filter-btn" onclick="filterGaleri('dekor', this)">🌸 Dekorasi Acara (3)</button>
+        </div>
+      </div>
+
+      <!-- Grid Galeri 6 Kartu -->
+      <div class="row g-4" id="galeri-container">
+        <!-- 1. MUA: Soft Korean Glow -->
+        <div class="col-md-6 col-lg-4 galeri-item" data-kategori="mua">
+          <div class="card-atelier h-100 d-flex flex-column">
+            <img src="img/tema-korean.jpg" class="galeri-img-box portrait" alt="Soft Korean Glow Look" />
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2"><span class="badge-soft">💄 MUA Look</span></div>
+              <h5 class="fw-bold">Soft Korean Glow</h5>
+              <p class="text-muted small flex-grow-1">Tampilan <em>dewy</em> natural dengan perona pipi <em>peach-pink</em> lembut dan bibir <em>glossy</em> segar, ideal untuk wisuda maupun lamaran siang hari.</p>
+              <a href="custom.html?tema=Soft%20Korean%20Glow%20(Putih%20%26%20Sage%20Green)" class="btn btn-outline-atelier btn-sm w-100">Pilih Tema Ini &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. MUA: Classic Hollywood Glam -->
+        <div class="col-md-6 col-lg-4 galeri-item" data-kategori="mua">
+          <div class="card-atelier h-100 d-flex flex-column">
+            <img src="img/tema-bold.jpg" class="galeri-img-box portrait" alt="Classic Hollywood Glam" />
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2"><span class="badge-soft">💄 MUA Look</span></div>
+              <h5 class="fw-bold">Classic Hollywood Glam</h5>
+              <p class="text-muted small flex-grow-1">Riasan glamor tegas dengan <em>eyeliner</em> presisi, <em>shimmer</em> champagne-gold, dan lipstik <em>deep rose</em> yang memukau untuk resepsi malam.</p>
+              <a href="custom.html?tema=Classic%20Hollywood%20Glam%20(Champagne%20%26%20Gold)" class="btn btn-outline-atelier btn-sm w-100">Pilih Tema Ini &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. MUA: Modern Traditional / Adat -->
+        <div class="col-md-6 col-lg-4 galeri-item" data-kategori="mua">
+          <div class="card-atelier h-100 d-flex flex-column">
+            <img src="img/tema-adat.jpg" class="galeri-img-box portrait" alt="Modern Traditional Adat" />
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2"><span class="badge-soft">💄 MUA Look</span></div>
+              <h5 class="fw-bold">Modern Traditional / Adat</h5>
+              <p class="text-muted small flex-grow-1">Keanggunan riasan pengantin adat modern dengan sanggul klasik, aksesori emas, dan nuansa <em>terracotta-bronze</em> yang berwibawa.</p>
+              <a href="custom.html?tema=Modern%20Traditional%20%2F%20Adat%20(Terracotta%20%26%20Bronze)" class="btn btn-outline-atelier btn-sm w-100">Pilih Tema Ini &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Dekor: Sage Green & White -->
+        <div class="col-md-6 col-lg-4 galeri-item" data-kategori="dekor">
+          <div class="card-atelier h-100 d-flex flex-column">
+            <img src="img/dekor-sage.jpg" class="galeri-img-box landscape" alt="Dekorasi Putih dan Sage Green" />
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2"><span class="badge-soft">🌸 Dekorasi Acara</span></div>
+              <h5 class="fw-bold">Sage & Ivory Sanctuary Décor</h5>
+              <p class="text-muted small flex-grow-1">Pelaminan dan <em>arch backdrop</em> bernuansa putih gading berpadu dedaunan <em>sage green</em> serta tirai lembut untuk akad & lamaran.</p>
+              <a href="custom.html?tema=Soft%20Korean%20Glow%20(Putih%20%26%20Sage%20Green)" class="btn btn-outline-atelier btn-sm w-100">Pilih Tema Ini &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Dekor: Romantic Pastel -->
+        <div class="col-md-6 col-lg-4 galeri-item" data-kategori="dekor">
+          <div class="card-atelier h-100 d-flex flex-column">
+            <img src="img/dekor-pastel.jpg" class="galeri-img-box landscape" alt="Dekorasi Romantic Pastel" />
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2"><span class="badge-soft">🌸 Dekorasi Acara</span></div>
+              <h5 class="fw-bold">Romantic Pastel Blossom</h5>
+              <p class="text-muted small flex-grow-1">Instalasi bunga <em>dusty pink</em> dan <em>blush ivory</em> dengan sofa lengkung minimalis yang manis untuk acara pertunangan.</p>
+              <a href="custom.html?tema=Romantic%20Pastel%20Sweet%20(Dusty%20Pink%20%26%20Ivory)" class="btn btn-outline-atelier btn-sm w-100">Pilih Tema Ini &rarr;</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Dekor: Intimate Table Styling -->
+        <div class="col-md-6 col-lg-4 galeri-item" data-kategori="dekor">
+          <div class="card-atelier h-100 d-flex flex-column">
+            <img src="img/dekor-table.jpg" class="galeri-img-box landscape" alt="Intimate Table Styling" />
+            <div class="p-4 flex-grow-1 d-flex flex-column">
+              <div class="mb-2"><span class="badge-soft">🌸 Dekorasi Acara</span></div>
+              <h5 class="fw-bold">Champagne Intimate Table Styling</h5>
+              <p class="text-muted small flex-grow-1">Penataan meja perjamuan intim dengan rangkaian bunga segar, <em>taper candles</em>, dan peralatan makan bernuansa emas hangat.</p>
+              <a href="custom.html?tema=Classic%20Hollywood%20Glam%20(Champagne%20%26%20Gold)" class="btn btn-outline-atelier btn-sm w-100">Pilih Tema Ini &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-custom">
+      <div class="container text-center">
+        <img src="img/logo.jpg" alt="Logo Atelier Fita" class="brand-logo-footer" />
+        <h5 class="fw-bold font-serif-title mb-1">Atelier Fita — MUA & Event Styling</h5>
+        <p class="small opacity-75 mb-2">Sistem Informasi Manajemen Reservasi MUA & Event Decoration Terintegrasi Spreadsheet</p>
+        <p class="small mb-0">Dikembangkan oleh: <strong>Fitri Nur Aulia (25611053)</strong> & <strong>Mitha Arya Karlina (25611022)</strong></p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="app.js"></script>
   </body>
 </html>
